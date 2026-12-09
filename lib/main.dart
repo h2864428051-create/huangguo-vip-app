@@ -292,7 +292,7 @@ class DramaCard extends StatelessWidget {
           children: [
             Expanded(
               child: Image.network(
-                'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+                drama['cover'],
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
   return Center(
