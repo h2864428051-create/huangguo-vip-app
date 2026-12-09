@@ -19,10 +19,19 @@ jobs:
         with:
           flutter-version: '3.24.5'
           channel: stable
+          cache: true
 
-      - name: Fix Flutter path
+      - name: Fix Gradle configuration
         run: |
           sed -i '/def flutterSdkPath =/c\    def flutterSdkPath = System.getenv("FLUTTER_ROOT")' android/settings.gradle
+
+          cat >> android/build.gradle <<'EOF'
+
+          rootProject.buildDir = '../build'
+          subprojects {
+              project.buildDir = "${rootProject.buildDir}/${project.name}"
+          }
+          EOF
 
       - name: Install dependencies
         run: flutter pub get
@@ -30,7 +39,12 @@ jobs:
       - name: Build APK
         run: flutter build apk --release
 
+      - name: Find APK files
+        if: always()
+        run: find . -type f -name "*.apk"
+
       - uses: actions/upload-artifact@v4
         with:
           name: Android-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
