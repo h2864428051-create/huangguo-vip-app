@@ -23,7 +23,6 @@ jobs:
       - name: Fix Flutter path
         run: |
           sed -i '/def flutterSdkPath =/c\    def flutterSdkPath = System.getenv("FLUTTER_ROOT")' android/settings.gradle
-          chmod +x android/gradlew
 
       - name: Install dependencies
         run: flutter pub get
