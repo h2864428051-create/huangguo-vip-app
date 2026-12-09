@@ -17,7 +17,7 @@ class HuangguoVIPApp extends StatelessWidget {
     return MaterialApp(
       title: '黄果短剧 VIP版',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.amber),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.amber, brightness: Brightness.dark),
         useMaterial3: true,
         brightness: Brightness.dark,
       ),
@@ -295,11 +295,16 @@ class DramaCard extends StatelessWidget {
                 drama['cover'],
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    color: Colors.grey[800],
-                    child: const Center(child: Icon(Icons.error)),
-                  );
-                },
+  return Center(
+    child: Text(
+      error.toString(),
+      style: const TextStyle(
+        color: Colors.red,
+        fontSize: 10,
+      ),
+    ),
+  );
+},
               ),
             ),
             Padding(
